@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComparaCell — Compare Tamanho Real, Ficha Limpa e Menor Preço</title>
+  <meta name="description" content="Compare o tamanho real em milímetros, bateria na prática e os melhores preços seguros na Amazon e Mercado Livre antes de comprar seu próximo celular.">
+  
+  <!-- Fonte leve do sistema + fallback moderno -->
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE DESIGN E RESET ULTRALEVE (ZERO DEPENDÊNCIAS EXTERNAS)
+       ========================================================================== */
+    :root {
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border-color: #E2E8F0;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --amazon-bg: #FF9900;
+      --amazon-text: #0F1111;
+      --ml-bg: #FFE600;
+      --ml-text: #2D3277;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO E BUSCA EM TEMPO REAL
+       ========================================================================== */
+    .header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 60px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      font-size: 0.875rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       3. HERO E ESPAÇOS ADSENSE
+       ========================================================================== */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-top: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Slot Reservado para Google AdSense */
+    .adsense-slot {
+      margin: 18px 0;
+      background: #F1F5F9;
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--radius-sm);
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.72rem;
+    }
+
+    .adsense-slot span {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. GRADE DE CELULARES (HOME)
+       ========================================================================== */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .phones-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    .phone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .phone-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .phone-card-visual {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      padding: 8px;
+    }
+
+    .phone-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .phone-name {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 2px 0 4px;
+      line-height: 1.25;
+    }
+
+    .phone-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .phone-price-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+
+    .btn-card {
+      width: 100%;
+      padding: 9px 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .phone-card:hover .btn-card {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       5. COMPARADOR VISUAL DE TAMANHO REAL (2D INTERATIVO)
+       ========================================================================== */
+    .comparator-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin: 20px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comparator-header {
+      margin-bottom: 14px;
+    }
+
+    .comparator-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .comparator-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .comparator-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .select-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .select-phone {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .stage-wrapper {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Palco onde os celulares em escala são desenhados */
+    .stage-canvas {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+      min-height: 250px;
+      width: 100%;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .stage-canvas.overlay-mode {
+      gap: 0;
+    }
+
+    .device-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-canvas.overlay-mode .device-unit.device-b {
+      position: absolute;
+      bottom: 38px; /* Alinha exatamente na base da moldura */
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      opacity: 0.82;
+    }
+
+    .stage-canvas.overlay-mode .device-unit.device-b .device-meta {
+      display: none;
+    }
+
+    .device-frame {
+      border-radius: 18px;
+      border: 3px solid #1E293B;
+      background: linear-gradient(145deg, #1E293B 0%, #334155 100%);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px;
+      color: #fff;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .device-unit.device-b .device-frame {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, #1E3A8A 0%, #2563EB 100%);
+    }
+
+    /* Detalhe de câmera frontal (Ilha Dinâmica ou Furo) */
+    .camera-cutout {
+      height: 6px;
+      background: #090D16;
+      border-radius: 99px;
+      margin-top: 2px;
+    }
+    .camera-cutout.island { width: 28px; }
+    .camera-cutout.punch { width: 7px; height: 7px; border-radius: 50%; }
+
+    .device-dim-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .device-meta {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .device-meta strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .diff-summary {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      width: 100%;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .btn-toggle-overlay {
+      margin-top: 12px;
+      background: var(--text-main);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-toggle-overlay.active {
+      background: var(--primary);
+    }
+
+    /* ==========================================================================
+       6. ACESSÓRIOS E BOTÕES DE AFILIADOS
+       ========================================================================== */
+    .accessories-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .acc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .acc-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .acc-item:first-child {
+      padding-top: 0;
+    }
+
+    .acc-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .acc-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .acc-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-amz, .btn-mini-ml {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn-mini-amz {
+      background: var(--amazon-bg);
+      color: var(--amazon-text);
+    }
+
+    .btn-mini-ml {
+      background: var(--ml-bg);
+      color: var(--ml-text);
+    }
+
+    /* Botões grandes de compra na página de detalhe */
+    .affiliate-cta-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 600px) {
+      .affiliate-cta-group {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-affiliate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .btn-affiliate:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-affiliate:active {
+      transform: scale(0.98);
+    }
+
+    .btn-amazon {
+      background: var(--amazon-bg);
+      color: var(--amazon-text);
+    }
+
+    .btn-ml {
+      background: var(--ml-bg);
+      color: var(--ml-text);
+    }
+
+    /* ==========================================================================
+       7. PÁGINA DE ANÁLISE DO APARELHO (DETALHE)
+       ========================================================================== */
+    .back-bar {
+      margin: 16px 0 10px;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 0;
+    }
+
+    .article-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    .verdict-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .verdict-box h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .verdict-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .verdict-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .specs-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .specs-table th, .specs-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .specs-table tr:last-child th, .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .specs-table th {
+      width: 34%;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       8. RODAPÉ E MODAIS LEGAIS (ADSENSE / AFILIADOS)
+       ========================================================================== */
+    .footer {
+      margin-top: auto;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .affiliate-disclaimer {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      line-height: 1.45;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--bg-subtle);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABEÇALHO FIXO COM BUSCA RÁPIDA
+       ======================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo" onclick="navigateToHome()" role="button" tabindex="0">
+        <span class="logo-badge">📱</span>
+        <span>ComparaCell</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="search" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="Buscar iPhone, Galaxy, POCO..." 
+          aria-label="Buscar celular"
+        >
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         VISÃO 1: PÁGINA INICIAL (HOME)
+         ====================================================================== -->
+    <div id="homeView">
+      <section class="hero">
+        <span class="hero-tag">Guia Direto ao Ponto • 2026</span>
+        <h1>COMPARE ANTES DE COMPRAR</h1>
+        <p>Tamanho real em milímetros, bateria na prática e o menor preço seguro nas lojas oficiais sem enrolação técnica.</p>
+        <button class="btn-primary" onclick="scrollToComparator()">
+          📏 Comparar Tamanho de 2 Celulares
+        </button>
+      </section>
+
+      <!-- SLOT GOOGLE ADSENSE 1 (HOME TOPO) -->
+      <!-- INSTRUÇÃO: Substitua o conteúdo interno desta div pelo bloco <ins class="adsbygoogle"> do seu painel AdSense -->
+      <div class="adsense-slot" aria-label="Espaço publicitário">
+        <span>Publicidade • Google AdSense (Responsivo / 320x100)</span>
+        <small>Cole aqui seu código de bloco de anúncios após aprovação</small>
+      </div>
+
+      <!-- GRADE DE MAIS BUSCADOS -->
+      <div class="section-title">
+        <span>🔥 Mais Buscados da Semana</span>
+        <span id="resultsCount" style="font-size: 0.78rem; color: var(--text-light); font-weight: 600;"></span>
+      </div>
+      <div id="phonesGrid" class="phones-grid"></div>
+
+      <!-- COMPARADOR VISUAL 2D (INSTÂNCIA DA HOME) -->
+      <section id="homeComparatorSection" class="comparator-box">
+        <div class="comparator-header">
+          <h2>📏 Comparador Visual de Tamanho Real (2D)</h2>
+          <p>Veja a diferença exata de altura, largura e peso antes de trocar de aparelho.</p>
+        </div>
+        <div id="homeComparatorMount"></div>
+      </section>
+
+      <!-- ACESSÓRIOS OBRIGATÓRIOS (ALTA CONVERSÃO) -->
+      <div class="section-title">
+        <span>⚡ Acessórios Obrigatórios (Alta Conversão)</span>
+      </div>
+      <section class="accessories-card" id="accessoriesList"></section>
+    </div>
+
+    <!-- ======================================================================
+         VISÃO 2: PÁGINA DE ANÁLISE DO APARELHO (DINÂMICA)
+         ====================================================================== -->
+    <div id="detailView" class="hidden">
+      <div class="back-bar">
+        <button class="btn-back" onclick="navigateToHome()">← Voltar para início</button>
+      </div>
+
+      <article id="detailContent"></article>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ COM AVISOS LEGAIS OBRIGATÓRIOS (ADSENSE + AFILIADOS)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <button onclick="openLegalModal('sobre')">Sobre o ComparaCell</button>
+        <button onclick="openLegalModal('privacidade')">Política de Privacidade</button>
+        <button onclick="openLegalModal('termos')">Termos de Uso</button>
+      </div>
+      <p class="affiliate-disclaimer">
+        <strong>Aviso de Transparência e Afiliados:</strong> O ComparaCell é um guia independente. Participamos do Programa de Associados da Amazon e do Programa de Afiliados do Mercado Livre, programas de afiliados desenvolvidos para fornecer um meio para sites ganharem taxas de publicidade por meio de anúncios e links para Amazon.com.br e MercadoLivre.com.br. Você não paga nada a mais por isso.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL PARA PÁGINAS LEGAIS (SOBRE, PRIVACIDADE, TERMOS)
+       ======================================================================== -->
+  <div id="legalModal" class="modal-backdrop" onclick="closeLegalModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Título</h3>
+        <button class="modal-close" onclick="closeLegalModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: BANCO DE DADOS JSON, COMPARADOR 2D E NAVEGAÇÃO SPA
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * ÁREA DE EDIÇÃO FÁCIL: BANCO DE DADOS DE CELULARES E LINKS DE AFILIADO
+     * =========================================================================
+     * Para adicionar um celular novo, basta copiar um objeto abaixo e colar no
+     * array PHONES_DB. Troque os links "#" pelos seus links de afiliado reais
+     * da Amazon (Associados) e Mercado Livre (Afiliados).
+     */
+    const PHONES_DB = [
+      {
+        id: "iphone-17-pro",
+        brand: "Apple",
+        name: "iPhone 17 Pro",
+        tagline: "Vale a pena em 2026 ou melhor economizar?",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 7.899 – R$ 8.499",
+        heightMm: 149.6,
+        widthMm: 71.5,
+        thicknessMm: 8.2,
+        weightGrams: 199,
+        cutout: "island",
+        rivalId: "iphone-16",
+        buyIf: "Quer tela ProMotion 120Hz, chip A19 Pro e zoom óptico avançado para vídeos profissionais.",
+        avoidIf: "Você já tem um iPhone 15 Pro ou 16 e busca apenas uso diário de redes sociais e fotos casuais.",
+        specs: {
+          tela: "6.3\" OLED LTPO (120Hz) • Brilho altíssimo no sol",
+          bateria: "~1 dia e meio de uso moderado (carregamento 30W)",
+          camera: "Tripla 48MP • Melhor gravação de vídeo da categoria",
+          desempenho: "Chip Apple A19 Pro • Sobra potência por 5+ anos",
+          preco: "Faixa de R$ 7.899 a R$ 8.499"
+        },
+        // COLE SEUS LINKS DE AFILIADO AQUI:
+        amazonUrl: "https://www.amazon.com.br/s?k=iPhone+17+Pro&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/iphone-17-pro#D[A:iphone%2017%20pro]"
+      },
+      {
+        id: "iphone-16",
+        brand: "Apple",
+        name: "iPhone 16",
+        tagline: "O equilíbrio certo entre preço e longevidade",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 4.399 – R$ 4.899",
+        heightMm: 147.6,
+        widthMm: 71.6,
+        thicknessMm: 7.8,
+        weightGrams: 170,
+        cutout: "island",
+        rivalId: "iphone-17-pro",
+        buyIf: "Quer um iPhone leve (170g), rápido com chip A18 e pagando bem menos que a linha Pro.",
+        avoidIf: "Faz questão de tela com taxa de atualização de 120Hz (ele ainda usa painel de 60Hz).",
+        specs: {
+          tela: "6.1\" Super Retina XDR OLED (60Hz)",
+          bateria: "1 dia completo de uso normal sem sufoco",
+          camera: "Dupla 48MP + Ultrawide • Fotos ótimas de dia e noite",
+          desempenho: "Chip Apple A18 • Roda qualquer app ou jogo atual",
+          preco: "Faixa de R$ 4.399 a R$ 4.899"
+        },
+        amazonUrl: "https://www.amazon.com.br/s?k=iPhone+16&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/iphone-16#D[A:iphone%2016]"
+      },
+      {
+        id: "galaxy-s26-ultra",
+        brand: "Samsung",
+        name: "Galaxy S26 Ultra",
+        tagline: "O rei das câmeras e produtividade com S-Pen",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 6.799 – R$ 7.499",
+        heightMm: 162.8,
+        widthMm: 77.6,
+        thicknessMm: 8.2,
+        weightGrams: 218,
+        cutout: "punch",
+        rivalId: "iphone-17-pro",
+        buyIf: "Busca a melhor tela antirreflexo do mercado, zoom de longo alcance e recursos completos de IA.",
+        avoidIf: "Não gosta de celulares grandes e pesados no bolso (são quase 163mm de altura).",
+        specs: {
+          tela: "6.9\" Dynamic AMOLED 2X (120Hz) • Antirreflexo",
+          bateria: "5.000 mAh • Aguenta 1 dia intenso com folga (45W)",
+          camera: "Principal 200MP + Zoom 5x óptico versátil",
+          desempenho: "Snapdragon 8 Elite for Galaxy • Máxima velocidade",
+          preco: "Faixa de R$ 6.799 a R$ 7.499"
+        },
+        amazonUrl: "https://www.amazon.com.br/s?k=Galaxy+S26+Ultra&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/galaxy-s26-ultra#D[A:galaxy%20s26%20ultra]"
+      },
+      {
+        id: "galaxy-a57",
+        brand: "Samsung",
+        name: "Galaxy A57 5G",
+        tagline: "O intermediário mais equilibrado do Brasil",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 1.899 – R$ 2.199",
+        heightMm: 161.1,
+        widthMm: 77.4,
+        thicknessMm: 8.2,
+        weightGrams: 213,
+        cutout: "punch",
+        rivalId: "poco-x7-pro",
+        buyIf: "Quer proteção contra água (IP67), ótima tela AMOLED, boas câmeras e 6 anos de atualizações.",
+        avoidIf: "Seu foco principal é rodar jogos pesados no máximo (o POCO X7 Pro entrega mais força bruta).",
+        specs: {
+          tela: "6.6\" Super AMOLED 120Hz • Cores vivas",
+          bateria: "5.000 mAh • Excelente autonomia para o dia todo",
+          camera: "50MP com estabilização óptica (OIS) confiável",
+          desempenho: "Exynos série 1500 • Fluido para uso diário",
+          preco: "Faixa de R$ 1.899 a R$ 2.199"
+        },
+        amazonUrl: "https://www.amazon.com.br/s?k=Galaxy+A57&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/galaxy-a57#D[A:galaxy%20a57]"
+      },
+      {
+        id: "poco-x7-pro",
+        brand: "Xiaomi",
+        name: "POCO X7 Pro",
+        tagline: "Máximo desempenho e carregamento ultra-rápido",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 2.099 – R$ 2.399",
+        heightMm: 160.8,
+        widthMm: 75.2,
+        thicknessMm: 8.3,
+        weightGrams: 195,
+        cutout: "punch",
+        rivalId: "galaxy-a57",
+        buyIf: "Quer desempenho de topo de linha pagando preço de intermediário e carregador de 90W na caixa.",
+        avoidIf: "Prioriza câmeras frontais para selfies e gravação de vídeos em ambientes escuros.",
+        specs: {
+          tela: "6.67\" CrystalRes AMOLED 1.5K (120Hz)",
+          bateria: "6.000 mAh • Carrega de 0 a 100% em ~42 min",
+          camera: "50MP Sony • Boa de dia, apenas ok à noite",
+          desempenho: "Dimensity 8400-Ultra • Imbatível nessa faixa",
+          preco: "Faixa de R$ 2.099 a R$ 2.399"
+        },
+        amazonUrl: "https://www.amazon.com.br/s?k=POCO+X7+Pro&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/poco-x7-pro#D[A:poco%20x7%20pro]"
+      },
+      {
+        id: "motorola-edge-60-pro",
+        brand: "Motorola",
+        name: "Edge 60 Pro",
+        tagline: "Design leve, tela curva e carregador turbo incluso",
+        updatedAt: "Dezembro/2026",
+        priceRange: "R$ 2.799 – R$ 3.199",
+        heightMm: 161.2,
+        widthMm: 72.4,
+        thicknessMm: 8.2,
+        weightGrams: 186,
+        cutout: "punch",
+        rivalId: "galaxy-a57",
+        buyIf: "Prefere pegada fina e ergonômica (apenas 72.4mm de largura) com carregamento ultrarrápido.",
+        avoidIf: "Não gosta de telas com bordas curvas ou busca política longa de atualizações de Android.",
+        specs: {
+          tela: "6.7\" pOLED 144Hz • Muito brilhante e fluida",
+          bateria: "4.500 / 5.000 mAh • Carregador TurboPower incluso",
+          camera: "50MP + Teleobjetiva 3x • Versátil para retratos",
+          desempenho: "Snapdragon 7 Gen 3 / 8s • Rápido e sem engasgos",
+          preco: "Faixa de R$ 2.799 a R$ 3.199"
+        },
+        amazonUrl: "https://www.amazon.com.br/s?k=Motorola+Edge+60+Pro&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/motorola-edge-60-pro#D[A:motorola%20edge%2060%20pro]"
+      }
+    ];
+
+    /**
+     * ACESSÓRIOS DE ALTA CONVERSÃO (EDITE OS LINKS DE AFILIADO AQUI)
+     */
+    const ACCESSORIES_DB = [
+      {
+        title: "Carregador USB-C 30W / 45W Homologado Anatel",
+        desc: "Essencial para iPhone e Samsung novos (não vem na caixa).",
+        amazonUrl: "https://www.amazon.com.br/s?k=carregador+usb+c+30w+original+anatel&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/carregador-usb-c-30w-anatel"
+      },
+      {
+        title: "Capa Anti-Impacto Transparente / MagSafe",
+        desc: "Proteção elevada para o módulo de câmeras sem amarelar rápido.",
+        amazonUrl: "https://www.amazon.com.br/s?k=capa+anti+impacto+magsafe&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/capa-anti-impacto-magsafe"
+      },
+      {
+        title: "Película de Vidro 3D com Aplicador Fácil",
+        desc: "Evita bolhas na instalação e protege contra quedas frontais.",
+        amazonUrl: "https://www.amazon.com.br/s?k=pelicula+vidro+3d+aplicador&tag=SEUID-20",
+        mlUrl: "https://lista.mercadolivre.com.br/pelicula-vidro-3d-aplicador"
+      }
+    ];
+
+    // Estado global simples da aplicação
+    let currentPhoneId = null;
+
+    /**
+     * =========================================================================
+     * RENDERIZAÇÃO DA HOME E BUSCA EM TEMPO REAL
+     * =========================================================================
+     */
+    function renderPhonesGrid(filterText = "") {
+      const grid = document.getElementById("phonesGrid");
+      const countLabel = document.getElementById("resultsCount");
+      const query = filterText.trim().toLowerCase();
+
+      const filtered = PHONES_DB.filter(phone =>
+        phone.name.toLowerCase().includes(query) ||
+        phone.brand.toLowerCase().includes(query) ||
+        phone.tagline.toLowerCase().includes(query)
+      );
+
+      countLabel.textContent = `${filtered.length} aparelho(s)`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 24px; background: #fff; border-radius: 12px; border: 1px solid var(--border-color);">
+            <p style="font-weight: 700; margin-bottom: 6px;">Nenhum aparelho encontrado para "${escapeHtml(filterText)}"</p>
+            <button class="btn-card" style="max-width: 180px;" onclick="resetSearch()">Limpar busca</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(phone => {
+        // Proporção visual miniatura para o card
+        const miniW = Math.round(phone.widthMm * 0.48);
+        const miniH = Math.round(phone.heightMm * 0.48);
+        return `
+          <article class="phone-card" onclick="navigateToPhone('${phone.id}')">
+            <div>
+              <div class="phone-card-visual">
+                <div style="width:${miniW}px; height:${miniH}px; border:2px solid #1E293B; border-radius:8px; background:linear-gradient(145deg,#1E293B,#334155); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px;">
+                  <span style="width:${phone.cutout === 'island' ? '12px' : '4px'}; height:3px; background:#090D16; border-radius:99px;"></span>
+                  <span style="font-size:0.55rem; color:#CBD5E1; font-weight:700;">${phone.heightMm}mm</span>
+                </div>
+              </div>
+              <span class="phone-brand">${phone.brand}</span>
+              <h3 class="phone-name">${phone.name}</h3>
+              <p class="phone-tagline">${phone.tagline}</p>
+            </div>
+            <div>
+              <div class="phone-price-tag">${phone.priceRange}</div>
+              <button class="btn-card">Ver Análise →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAccessories() {
+      const container = document.getElementById("accessoriesList");
+      container.innerHTML = ACCESSORIES_DB.map(item => `
+        <div class="acc-item">
+          <div class="acc-info">
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="acc-links">
+            <a href="${item.amazonUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-mini-amz">Amazon</a>
+            <a href="${item.mlUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-mini-ml">Mercado Livre</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function resetSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      renderPhonesGrid("");
+    }
+
+    /**
+     * =========================================================================
+     * COMPONENTE REUTILIZÁVEL: COMPARADOR VISUAL DE TAMANHO REAL (2D)
+     * =========================================================================
+     */
+    function mountComparator(containerId, defaultIdA, defaultIdB) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const optionsHtml = PHONES_DB.map(p => `<option value="${p.id}">${p.name} (${p.heightMm}mm)</option>`).join("");
+
+      container.innerHTML = `
+        <div class="comparator-controls">
+          <div class="select-group">
+            <label for="${containerId}-selA">Celular A (Base)</label>
+            <select id="${containerId}-selA" class="select-phone">${optionsHtml}</select>
+          </div>
+          <div class="select-group">
+            <label for="${containerId}-selB">Celular B (Comparar)</label>
+            <select id="${containerId}-selB" class="select-phone">${optionsHtml}</select>
+          </div>
+        </div>
+        <div class="stage-wrapper">
+          <div id="${containerId}-stage" class="stage-canvas"></div>
+          <button id="${containerId}-overlayBtn" class="btn-toggle-overlay" type="button">
+            📐 Sobrepor um em cima do outro
+          </button>
+          <div id="${containerId}-diff" class="diff-summary"></div>
+        </div>
+      `;
+
+      const selA = document.getElementById(`${containerId}-selA`);
+      const selB = document.getElementById(`${containerId}-selB`);
+      const stage = document.getElementById(`${containerId}-stage`);
+      const overlayBtn = document.getElementById(`${containerId}-overlayBtn`);
+      const diffBox = document.getElementById(`${containerId}-diff`);
+
+      selA.value = defaultIdA || PHONES_DB[0].id;
+      selB.value = defaultIdB || PHONES_DB[1].id;
+
+      let isOverlay = false;
+
+      function updateVisual() {
+        const phoneA = PHONES_DB.find(p => p.id === selA.value) || PHONES_DB[0];
+        const phoneB = PHONES_DB.find(p => p.id === selB.value) || PHONES_DB[1];
+
+        // Escala proporcional: 1.35px por milímetro garante visualização perfeita no mobile
+        const scale = 1.35;
+        const wA = Math.round(phoneA.widthMm * scale);
+        const hA = Math.round(phoneA.heightMm * scale);
+        const wB = Math.round(phoneB.widthMm * scale);
+        const hB = Math.round(phoneB.heightMm * scale);
+
+        stage.innerHTML = `
+          <div class="device-unit device-a">
+            <div class="device-frame" style="width:${wA}px; height:${hA}px;">
+              <div class="camera-cutout ${phoneA.cutout}"></div>
+              <div class="device-dim-label">${phoneA.heightMm} × ${phoneA.widthMm}mm</div>
+              <div style="width:24px; height:3px; background:rgba(255,255,255,0.4); border-radius:99px;"></div>
+            </div>
+            <div class="device-meta">
+              <strong>${phoneA.name}</strong>
+              <span>Peso: ${phoneA.weightGrams}g</span>
+            </div>
+          </div>
+
+          <div class="device-unit device-b">
+            <div class="device-frame" style="width:${wB}px; height:${hB}px;">
+              <div class="camera-cutout ${phoneB.cutout}"></div>
+              <div class="device-dim-label">${phoneB.heightMm} × ${phoneB.widthMm}mm</div>
+              <div style="width:24px; height:3px; background:rgba(255,255,255,0.4); border-radius:99px;"></div>
+            </div>
+            <div class="device-meta">
+              <strong style="color:var(--primary);">${phoneB.name}</strong>
+              <span>Peso: ${phoneB.weightGrams}g</span>
+            </div>
+          </div>
+        `;
+
+        // Cálculo das diferenças reais em mm e gramas
+        const diffH = (phoneB.heightMm - phoneA.heightMm).toFixed(1);
+        const diffW = (phoneB.widthMm - phoneA.widthMm).toFixed(1);
+        const diffG = phoneB.weightGrams - phoneA.weightGrams;
+
+        const hText = diffH == 0 ? "mesma altura" : (diffH > 0 ? `+${diffH}mm mais alto` : `${Math.abs(diffH)}mm mais baixo`);
+        const wText = diffW == 0 ? "mesma largura" : (diffW > 0 ? `+${diffW}mm mais largo` : `${Math.abs(diffW)}mm mais estreito`);
+        const gText = diffG == 0 ? "mesmo peso" : (diffG > 0 ? `+${diffG}g mais pesado` : `${Math.abs(diffG)}g mais leve`);
+
+        diffBox.innerHTML = `O <strong>${phoneB.name}</strong> é <strong>${hText}</strong>, <strong>${wText}</strong> e <strong>${gText}</strong> que o ${phoneA.name}.`;
+      }
+
+      selA.addEventListener("change", updateVisual);
+      selB.addEventListener("change", updateVisual);
+
+      overlayBtn.addEventListener("click", () => {
+        isOverlay = !isOverlay;
+        stage.classList.toggle("overlay-mode", isOverlay);
+        overlayBtn.classList.toggle("active", isOverlay);
+        overlayBtn.textContent = isOverlay ? "↔️ Separar lado a lado" : "📐 Sobrepor um em cima do outro";
+      });
+
+      updateVisual();
+    }
+
+    /**
+     * =========================================================================
+     * NAVEGAÇÃO SPA (HOME <-> PÁGINA DE ANÁLISE DO APARELHO)
+     * =========================================================================
+     */
+    function navigateToPhone(phoneId, pushState = true) {
+      const phone = PHONES_DB.find(p => p.id === phoneId);
+      if (!phone) return;
+
+      currentPhoneId = phone.id;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+
+      const detailContent = document.getElementById("detailContent");
+      detailContent.innerHTML = `
+        <header class="article-header">
+          <span class="hero-tag">${phone.brand} • Análise Direta</span>
+          <h1>${phone.name}: Vale a pena comprar? Preço e Tamanho Real</h1>
+          <p class="article-meta">Atualizado em ${phone.updatedAt} • Faixa média: <strong>${phone.priceRange}</strong></p>
+        </header>
+
+        <!-- SLOT ADSENSE TOPO DO ARTIGO -->
+        <div class="adsense-slot" aria-label="Espaço publicitário">
+          <span>Publicidade • Google AdSense (Topo da Análise)</span>
+          <small>Bloco responsivo de alta visibilidade</small>
+        </div>
+
+        <!-- VEREDITO EM 10 SEGUNDOS -->
+        <section class="verdict-box">
+          <h2>⚡ Veredito em 10 Segundos</h2>
+          <ul class="verdict-list">
+            <li>
+              <span style="color:var(--success); font-weight:800;">✔</span>
+              <span><strong>Compre o ${phone.name} se:</strong> ${phone.buyIf}</span>
+            </li>
+            <li>
+              <span style="color:var(--danger); font-weight:800;">✖</span>
+              <span><strong>Evite se:</strong> ${phone.avoidIf}</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- BOTÕES DE CONVERSÃO AFILIADOS (TOPO) -->
+        <div class="affiliate-cta-group">
+          <a href="${phone.amazonUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-affiliate btn-amazon">
+            🛒 Ver preço do ${phone.name} na Amazon
+          </a>
+          <a href="${phone.mlUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-affiliate btn-ml">
+            🛒 Ver preço no Mercado Livre
+          </a>
+        </div>
+
+        <!-- COMPARADOR VISUAL 2D PRÉ-SELECIONADO -->
+        <section class="comparator-box">
+          <div class="comparator-header">
+            <h2>📏 Compare o Tamanho Real do ${phone.name}</h2>
+            <p>Coloque lado a lado ou sobreponha com seu celular atual para sentir a diferença na mão.</p>
+          </div>
+          <div id="detailComparatorMount"></div>
+        </section>
+
+        <!-- TABELA DIRETA SEM ENROLAÇÃO TÉCNICA -->
+        <div class="section-title">
+          <span>📊 Ficha Limpa (O que importa no dia a dia)</span>
+        </div>
+        <div class="specs-table-wrapper">
+          <table class="specs-table">
+            <tbody>
+              <tr>
+                <th>Tela</th>
+                <td>${phone.specs.tela}</td>
+              </tr>
+              <tr>
+                <th>Bateria real</th>
+                <td>${phone.specs.bateria}</td>
+              </tr>
+              <tr>
+                <th>Câmera</th>
+                <td>${phone.specs.camera}</td>
+              </tr>
+              <tr>
+                <th>Desempenho</th>
+                <td>${phone.specs.desempenho}</td>
+              </tr>
+              <tr>
+                <th>Dimensões e Peso</th>
+                <td>${phone.heightMm} × ${phone.widthMm} × ${phone.thicknessMm} mm (${phone.weightGrams}g)</td>
+              </tr>
+              <tr>
+                <th>Faixa de preço</th>
+                <td><strong>${phone.specs.preco}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SLOT ADSENSE MEIO DO ARTIGO -->
+        <div class="adsense-slot" aria-label="Espaço publicitário">
+          <span>Publicidade • Google AdSense (Meio do Artigo)</span>
+          <small>Bloco responsivo in-article</small>
+        </div>
+
+        <!-- VENDA CRUZADA (ACESSÓRIOS) -->
+        <div class="section-title">
+          <span>⚠️ O que não vem na caixa (Acessórios recomendados)</span>
+        </div>
+        <section class="accessories-card">
+          ${ACCESSORIES_DB.slice(0, 2).map(acc => `
+            <div class="acc-item">
+              <div class="acc-info">
+                <h4>${acc.title}</h4>
+                <p>${acc.desc}</p>
+              </div>
+              <div class="acc-links">
+                <a href="${acc.amazonUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-mini-amz">Amazon</a>
+                <a href="${acc.mlUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-mini-ml">Mercado Livre</a>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+
+        <!-- REFORÇO FINAL DE COMPRA -->
+        <div class="affiliate-cta-group" style="margin-bottom: 32px;">
+          <a href="${phone.amazonUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-affiliate btn-amazon">
+            🛒 Conferir oferta do ${phone.name} na Amazon
+          </a>
+          <a href="${phone.mlUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-affiliate btn-ml">
+            🛒 Conferir oferta no Mercado Livre
+          </a>
+        </div>
+      `;
+
+      // Monta o comparador já comparando o aparelho atual com seu rival direto
+      mountComparator("detailComparatorMount", phone.id, phone.rivalId);
+
+      // Atualiza URL hash para permitir compartilhamento direto do link (ex: site.com.br/#iphone-16)
+      if (pushState) {
+        history.pushState({ phoneId: phone.id }, "", `#${phone.id}`);
+      }
+      document.title = `${phone.name}: Vale a pena? Tamanho Real e Preço — ComparaCell`;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigateToHome(pushState = true) {
+      currentPhoneId = null;
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+
+      if (pushState) {
+        history.pushState({}, "", window.location.pathname);
+      }
+      document.title = "ComparaCell — Compare Tamanho Real, Ficha Limpa e Menor Preço";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function scrollToComparator() {
+      const el = document.getElementById("homeComparatorSection");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /**
+     * =========================================================================
+     * MODAIS LEGAIS (SOBRE, PRIVACIDADE, TERMOS - OBRIGATÓRIO PARA ADSENSE)
+     * =========================================================================
+     */
+    const LEGAL_TEXTS = {
+      sobre: {
+        title: "Sobre o ComparaCell",
+        body: `
+          <p>O <strong>ComparaCell</strong> nasceu com o objetivo de eliminar a enrolação técnica na hora de escolher um smartphone no Brasil.</p>
+          <p>Reunimos dimensões reais em milímetros, comparativos práticos de bateria no dia a dia e links diretos para varejistas confiáveis.</p>
+        `
+      },
+      privacidade: {
+        title: "Política de Privacidade",
+        body: `
+          <p>A sua privacidade é importante para nós. Esta Política de Privacidade descreve como coletamos e usamos informações ao navegar no ComparaCell.</p>
+          <p><strong>Cookies e Google AdSense:</strong> Utilizamos serviços de publicidade de terceiros, como o Google AdSense, que podem usar cookies (incluindo o cookie DoubleClick) para exibir anúncios relevantes com base em suas visitas anteriores a este e outros sites.</p>
+          <p><strong>Links de Afiliados:</strong> Ao clicar em botões de oferta para Amazon ou Mercado Livre, você será redirecionado ao site do lojista, que utiliza cookies próprios para contabilizar a indicação.</p>
+        `
+      },
+      termos: {
+        title: "Termos de Uso",
+        body: `
+          <p>As informações, faixas de preço e especificações apresentadas no ComparaCell têm caráter estritamente informativo e podem sofrer alterações pelos fabricantes ou lojistas sem aviso prévio.</p>
+          <p>Sempre confira o valor final, prazo de entrega e condições de garantia diretamente no carrinho da loja oficial (Amazon ou Mercado Livre) antes de concluir sua compra.</p>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      const data = LEGAL_TEXTS[type];
+      if (!data) return;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalBody").innerHTML = data.body;
+      document.getElementById("legalModal").classList.add("open");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legalModal").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    /**
+     * =========================================================================
+     * INICIALIZAÇÃO DO SITE
+     * =========================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPhonesGrid();
+      renderAccessories();
+      mountComparator("homeComparatorMount", "iphone-16", "galaxy-s26-ultra");
+
+      // Busca instantânea na Home
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => {
+        if (currentPhoneId) {
+          navigateToHome(true);
+        }
+        renderPhonesGrid(e.target.value);
+      });
+
+      // Suporte para abrir direto um aparelho via URL hash (ex: seusite.com.br/#iphone-16)
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash && PHONES_DB.some(p => p.id === initialHash)) {
+        navigateToPhone(initialHash, false);
+      }
+    });
+
+    // Suporte ao botão "Voltar" do navegador
+    window.addEventListener("popstate", () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && PHONES_DB.some(p => p.id === hash)) {
+        navigateToPhone(hash, false);
+      } else {
+        navigateToHome(false);
+      }
+    });
+  </script>
+</body>
+</html>
