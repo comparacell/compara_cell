@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ComparaCell — Área do Francisco</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#000013;--card:#131a22;--sub:#1a232e;--text:#f2f5f7;--muted:#9aa7b4;--border:#24303c;--primary:#2563eb;--primary2:#1d4ed8;--soft:#17263f;--danger:#dc2626;--ok:#16a34a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input,textarea,select{width:100%;background:var(--sub);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit}
+textarea{min-height:82px;resize:vertical}button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--primary);color:white}
+button:hover{background:var(--primary2)}button.secondary{background:var(--soft);color:#bfdbfe}button.danger{background:var(--danger)}button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.msg{padding:12px;border-radius:10px;margin:14px 0;display:none}.msg.ok{display:block;background:#052e16;color:#bbf7d0}.msg.err{display:block;background:#450a0a;color:#fecaca}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid var(--border);padding:14px 0}.item:first-of-type{border-top:0}
+.thumb{width:54px;height:72px;object-fit:contain;background:var(--sub);border-radius:10px;border:1px solid var(--border)}
+.check{display:flex;align-items:center;gap:9px;color:var(--text);font-size:15px}.check input{width:auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>ComparaCell — Área do Francisco</h1><div class="muted">Cadastro privado de aparelhos</div></div>
+  <button id="logout" class="secondary hidden" type="button">Sair</button>
+</header>
+
+<section id="loginCard" class="card">
+  <h2>Entrar</h2>
+  <form id="loginForm">
+    <div class="grid">
+      <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+    </div>
+    <div id="loginMsg" class="msg"></div>
+    <p><button type="submit">Entrar na área restrita</button></p>
+  </form>
+</section>
+
+<main id="admin" class="hidden">
+<section class="card">
+  <h2 id="formTitle">Cadastrar aparelho</h2>
+  <form id="phoneForm">
+    <input id="id" type="hidden">
+    <div class="grid">
+      <div><label>Marca *</label><input id="marca" required placeholder="Apple, Samsung, Xiaomi..."></div>
+      <div><label>Nome do aparelho *</label><input id="nome" required placeholder="iPhone 17 Pro"></div>
+      <div><label>Identificador (slug)</label><input id="slug" placeholder="iphone-17-pro"><small class="muted">Se deixar vazio, eu gero pelo nome.</small></div>
+      <div><label>Faixa de preço</label><input id="faixa_preco" placeholder="R$ 7.899 – R$ 8.499"></div>
+      <div class="full"><label>Chamada / tagline</label><input id="tagline" placeholder="Vale a pena em 2026 ou melhor economizar?"></div>
+      <div><label>Altura (mm) *</label><input id="altura_mm" type="number" step="0.1" min="0" required></div>
+      <div><label>Largura (mm) *</label><input id="largura_mm" type="number" step="0.1" min="0" required></div>
+      <div><label>Espessura (mm)</label><input id="espessura_mm" type="number" step="0.1" min="0"></div>
+      <div><label>Peso (g)</label><input id="peso_g" type="number" step="0.1" min="0"></div>
+      <div><label>Tela</label><input id="spec_tela" placeholder='6,3" OLED 120 Hz'></div>
+      <div><label>Bateria</label><input id="spec_bateria" placeholder="3.988 mAh"></div>
+      <div><label>Câmera</label><input id="spec_camera" placeholder="48 MP + 48 MP + 12 MP"></div>
+      <div><label>Desempenho</label><input id="spec_desempenho" placeholder="Chip / processador"></div>
+      <div><label>Nota ou observação de preço</label><input id="spec_preco" placeholder="Opcional"></div>
+      <div><label>Aparelho rival (slug)</label><input id="rival_slug" placeholder="iphone-16"></div>
+      <div class="full"><label>Quando comprar</label><textarea id="quando_comprar"></textarea></div>
+      <div class="full"><label>Quando evitar</label><textarea id="quando_evitar"></textarea></div>
+      <div><label>Link Amazon</label><input id="amazon_url" type="url" placeholder="https://..."></div>
+      <div><label>Link Mercado Livre</label><input id="ml_url" type="url" placeholder="https://..."></div>
+      <div><label>Foto do aparelho</label><input id="foto" type="file" accept="image/*"><small class="muted">PNG ou JPG. Ao editar, só escolha outra se quiser trocar.</small></div>
+      <div><label>URL da foto atual</label><input id="foto_url" type="url" placeholder="Preenchido automaticamente após enviar"></div>
+      <div><label>Atualizado em</label><input id="atualizado_em" placeholder="Dezembro/2026"></div>
+      <div><label>Ordem na grade</label><input id="ordem" type="number" step="1" value="0"></div>
+      <div><label>Recorte da tela</label><select id="recorte"><option value="island">Ilha dinâmica</option><option value="punch">Furo na tela</option><option value="notch">Notch</option><option value="none">Sem recorte</option></select></div>
+      <div><label>&nbsp;</label><label class="check"><input id="ativo" type="checkbox" checked> Mostrar no site</label></div>
+    </div>
+    <div id="formMsg" class="msg"></div>
+    <div class="row">
+      <button id="saveBtn" type="submit">Salvar aparelho</button>
+      <button id="clearBtn" class="secondary" type="button">Limpar / novo cadastro</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row" style="justify-content:space-between"><h2>Aparelhos cadastrados</h2><button id="refreshBtn" class="secondary" type="button">Atualizar lista</button></div>
+  <div id="listMsg" class="msg"></div>
+  <div id="list"></div>
+</section>
+</main>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://hvbnyryoweegczesnrhq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Us0YemLjkc0LkZ9t1shMyg_iR1yVA1z';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let phones = [];
+
+function showMsg(id, text, ok=true){const el=$(id);el.textContent=text;el.className='msg '+(ok?'ok':'err');}
+function hideMsg(id){$(id).className='msg';$(id).textContent='';}
+function slugify(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function num(id){const v=$(id).value.trim().replace(',','.');return v===''?null:Number(v);}
+function txt(id){const v=$(id).value.trim();return v===''?null:v;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function refreshAuth(){
+  const {data} = await db.auth.getSession();
+  const logged = !!data.session;
+  $('loginCard').classList.toggle('hidden', logged);
+  $('admin').classList.toggle('hidden', !logged);
+  $('logout').classList.toggle('hidden', !logged);
+  if(logged) await loadPhones();
+}
+$('loginForm').addEventListener('submit', async e=>{
+  e.preventDefault(); hideMsg('loginMsg');
+  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error){showMsg('loginMsg','Não consegui entrar: '+error.message,false);return;}
+  await refreshAuth();
+});
+$('logout').addEventListener('click', async()=>{await db.auth.signOut();await refreshAuth();});
+
+async function loadPhones(){
+  hideMsg('listMsg');
+  const {data,error}=await db.from('aparelhos').select('*').order('ordem',{ascending:true}).order('criado_em',{ascending:true});
+  if(error){showMsg('listMsg','Erro ao carregar: '+error.message,false);return;}
+  phones=data||[];
+  $('list').innerHTML = phones.length ? phones.map(p=>`
+    <div class="item">
+      <div class="row">
+        ${p.foto_url?`<img class="thumb" src="${esc(p.foto_url)}" alt="">`:'<div class="thumb"></div>'}
+        <div><strong>${esc(p.nome)}</strong><div class="muted">${esc(p.marca)} · ${esc(p.altura_mm)} × ${esc(p.largura_mm)} mm · ${p.ativo?'visível':'oculto'}</div></div>
+      </div>
+      <div class="row">
+        <button class="secondary" type="button" onclick="editPhone('${p.id}')">Editar</button>
+        <button class="danger" type="button" onclick="deletePhone('${p.id}')">Apagar</button>
+      </div>
+    </div>`).join('') : '<p class="muted">Nenhum aparelho cadastrado ainda.</p>';
+}
+$('refreshBtn').addEventListener('click',loadPhones);
+
+function clearForm(){
+  $('phoneForm').reset(); $('id').value=''; $('ativo').checked=true; $('ordem').value=0;
+  $('formTitle').textContent='Cadastrar aparelho'; hideMsg('formMsg'); window.scrollTo({top:0,behavior:'smooth'});
+}
+$('clearBtn').addEventListener('click',clearForm);
+
+window.editPhone = function(id){
+  const p=phones.find(x=>x.id===id); if(!p)return;
+  $('id').value=p.id; $('marca').value=p.marca||''; $('nome').value=p.nome||''; $('slug').value=p.slug||'';
+  $('faixa_preco').value=p.faixa_preco||''; $('tagline').value=p.tagline||'';
+  $('altura_mm').value=p.altura_mm??''; $('largura_mm').value=p.largura_mm??'';
+  $('espessura_mm').value=p.espessura_mm??''; $('peso_g').value=p.peso_g??'';
+  const s=p.specs||{}; $('spec_tela').value=s.tela||''; $('spec_bateria').value=s.bateria||'';
+  $('spec_camera').value=s.camera||''; $('spec_desempenho').value=s.desempenho||''; $('spec_preco').value=s.preco||'';
+  $('rival_slug').value=p.rival_slug||''; $('quando_comprar').value=p.quando_comprar||'';
+  $('quando_evitar').value=p.quando_evitar||''; $('amazon_url').value=p.amazon_url||'';
+  $('ml_url').value=p.ml_url||''; $('foto_url').value=p.foto_url||'';
+  $('atualizado_em').value=p.atualizado_em||''; $('ordem').value=p.ordem??0;
+  $('recorte').value=p.recorte||'island'; $('ativo').checked=!!p.ativo;
+  $('formTitle').textContent='Editar: '+p.nome; window.scrollTo({top:0,behavior:'smooth'});
+};
+
+window.deletePhone = async function(id){
+  const p=phones.find(x=>x.id===id);
+  if(!confirm('Apagar '+(p?p.nome:'este aparelho')+'?'))return;
+  const {error}=await db.from('aparelhos').delete().eq('id',id);
+  if(error){showMsg('listMsg','Erro ao apagar: '+error.message,false);return;}
+  showMsg('listMsg','Aparelho apagado.'); await loadPhones();
+};
+
+$('phoneForm').addEventListener('submit', async e=>{
+  e.preventDefault(); hideMsg('formMsg');
+  const btn=$('saveBtn'); btn.disabled=true; btn.textContent='Salvando...';
+  try{
+    const slug=slugify($('slug').value||$('nome').value);
+    let fotoUrl=txt('foto_url');
+    const file=$('foto').files[0];
+    if(file){
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path=`${slug}-${Date.now()}.${ext}`;
+      const up=await db.storage.from('fotos').upload(path,file,{upsert:false,contentType:file.type});
+      if(up.error) throw up.error;
+      fotoUrl=db.storage.from('fotos').getPublicUrl(path).data.publicUrl;
+      $('foto_url').value=fotoUrl;
+    }
+    const payload={
+      slug, marca:txt('marca'), nome:txt('nome'), tagline:txt('tagline'),
+      atualizado_em:txt('atualizado_em'), faixa_preco:txt('faixa_preco'),
+      altura_mm:num('altura_mm'), largura_mm:num('largura_mm'),
+      espessura_mm:num('espessura_mm'), peso_g:num('peso_g'),
+      recorte:$('recorte').value, rival_slug:txt('rival_slug'),
+      quando_comprar:txt('quando_comprar'), quando_evitar:txt('quando_evitar'),
+      specs:{tela:txt('spec_tela')||'',bateria:txt('spec_bateria')||'',camera:txt('spec_camera')||'',desempenho:txt('spec_desempenho')||'',preco:txt('spec_preco')||''},
+      foto_url:fotoUrl, amazon_url:txt('amazon_url'), ml_url:txt('ml_url'),
+      ativo:$('ativo').checked, ordem:Number($('ordem').value||0)
+    };
+    let result;
+    if($('id').value) result=await db.from('aparelhos').update(payload).eq('id',$('id').value);
+    else result=await db.from('aparelhos').insert(payload);
+    if(result.error) throw result.error;
+    showMsg('formMsg','Aparelho salvo com sucesso.');
+    await loadPhones();
+    if(!$('id').value) clearForm(), showMsg('formMsg','Aparelho salvo com sucesso.');
+  }catch(err){
+    showMsg('formMsg','Não consegui salvar: '+(err.message||err),false);
+  }finally{
+    btn.disabled=false; btn.textContent='Salvar aparelho';
+  }
+});
+
+refreshAuth();
+</script>
+</body>
+</html>
