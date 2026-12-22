@@ -221,30 +221,6 @@
         transform: scale(0.98);
       }
 
-      /* Slot Reservado para Google AdSense */
-      .adsense-slot {
-        margin: 18px 0;
-        background: #f1f5f9;
-        border: 1px dashed #cbd5e1;
-        border-radius: var(--radius-sm);
-        min-height: 90px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 8px;
-        text-align: center;
-        color: var(--text-light);
-        font-size: 0.72rem;
-      }
-
-      .adsense-slot span {
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-weight: 600;
-        display: block;
-      }
-
       /* ==========================================================================
        4. GRADE DE CELULARES (HOME)
        ========================================================================== */
@@ -857,7 +833,7 @@
       <div class="container header-inner">
         <div class="logo" onclick="navigateToHome()" role="button" tabindex="0">
           <img
-            src="logo-horizontal-escuro.png"
+            src="/logo-horizontal-escuro.png"
             alt="ComparaCell"
             style="height: 40px; width: auto; display: block"
           />
@@ -929,15 +905,6 @@
             Comparar Tamanho de 2 Celulares
           </button>
         </section>
-
-        <!-- SLOT GOOGLE ADSENSE 1 (HOME TOPO) -->
-        <!-- INSTRUÇÃO: Substitua o conteúdo interno desta div pelo bloco <ins class="adsbygoogle"> do seu painel AdSense -->
-        <div class="adsense-slot" aria-label="Espaço publicitário">
-          <span>Publicidade • Google AdSense (Responsivo / 320x100)</span>
-          <small
-            >Cole aqui seu código de bloco de anúncios após aprovação</small
-          >
-        </div>
 
         <!-- GRADE DE MAIS BUSCADOS -->
         <div class="section-title">
@@ -1115,178 +1082,7 @@
        * array PHONES_DB. Troque os links "#" pelos seus links de afiliado reais
        * da Amazon (Associados) e Mercado Livre (Afiliados).
        */
-      let PHONES_DB = [
-        {
-          id: 'iphone-17-pro',
-          brand: 'Apple',
-          name: 'iPhone 17 Pro',
-          tagline: 'Vale a pena em 2026 ou melhor economizar?',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 7.899 – R$ 8.499',
-          heightMm: 149.6,
-          widthMm: 71.5,
-          thicknessMm: 8.2,
-          weightGrams: 199,
-          cutout: 'island',
-          rivalId: 'iphone-16',
-          buyIf:
-            'Quer tela ProMotion 120Hz, chip A19 Pro e zoom óptico avançado para vídeos profissionais.',
-          avoidIf:
-            'Você já tem um iPhone 15 Pro ou 16 e busca apenas uso diário de redes sociais e fotos casuais.',
-          specs: {
-            tela: '6.3" OLED LTPO (120Hz) • Brilho altíssimo no sol',
-            bateria: '~1 dia e meio de uso moderado (carregamento 30W)',
-            camera: 'Tripla 48MP • Melhor gravação de vídeo da categoria',
-            desempenho: 'Chip Apple A19 Pro • Sobra potência por 5+ anos',
-            preco: 'Faixa de R$ 7.899 a R$ 8.499',
-          },
-          // COLE SEUS LINKS DE AFILIADO AQUI:
-          amazonUrl: 'https://www.amazon.com.br/s?k=iPhone+17+Pro&tag=SEUID-20',
-          mlUrl:
-            'https://lista.mercadolivre.com.br/iphone-17-pro#D[A:iphone%2017%20pro]',
-        },
-        {
-          id: 'iphone-16',
-          brand: 'Apple',
-          name: 'iPhone 16',
-          tagline: 'O equilíbrio certo entre preço e longevidade',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 4.399 – R$ 4.899',
-          heightMm: 147.6,
-          widthMm: 71.6,
-          thicknessMm: 7.8,
-          weightGrams: 170,
-          cutout: 'island',
-          rivalId: 'iphone-17-pro',
-          buyIf:
-            'Quer um iPhone leve (170g), rápido com chip A18 e pagando bem menos que a linha Pro.',
-          avoidIf:
-            'Faz questão de tela com taxa de atualização de 120Hz (ele ainda usa painel de 60Hz).',
-          specs: {
-            tela: '6.1" Super Retina XDR OLED (60Hz)',
-            bateria: '1 dia completo de uso normal sem sufoco',
-            camera: 'Dupla 48MP + Ultrawide • Fotos ótimas de dia e noite',
-            desempenho: 'Chip Apple A18 • Roda qualquer app ou jogo atual',
-            preco: 'Faixa de R$ 4.399 a R$ 4.899',
-          },
-          amazonUrl: 'https://www.amazon.com.br/s?k=iPhone+16&tag=SEUID-20',
-          mlUrl: 'https://lista.mercadolivre.com.br/iphone-16#D[A:iphone%2016]',
-        },
-        {
-          id: 'galaxy-s26-ultra',
-          brand: 'Samsung',
-          name: 'Galaxy S26 Ultra',
-          tagline: 'O rei das câmeras e produtividade com S-Pen',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 6.799 – R$ 7.499',
-          heightMm: 162.8,
-          widthMm: 77.6,
-          thicknessMm: 8.2,
-          weightGrams: 218,
-          cutout: 'punch',
-          rivalId: 'iphone-17-pro',
-          buyIf:
-            'Busca a melhor tela antirreflexo do mercado, zoom de longo alcance e recursos completos de IA.',
-          avoidIf:
-            'Não gosta de celulares grandes e pesados no bolso (são quase 163mm de altura).',
-          specs: {
-            tela: '6.9" Dynamic AMOLED 2X (120Hz) • Antirreflexo',
-            bateria: '5.000 mAh • Aguenta 1 dia intenso com folga (45W)',
-            camera: 'Principal 200MP + Zoom 5x óptico versátil',
-            desempenho: 'Snapdragon 8 Elite for Galaxy • Máxima velocidade',
-            preco: 'Faixa de R$ 6.799 a R$ 7.499',
-          },
-          amazonUrl:
-            'https://www.amazon.com.br/s?k=Galaxy+S26+Ultra&tag=SEUID-20',
-          mlUrl:
-            'https://lista.mercadolivre.com.br/galaxy-s26-ultra#D[A:galaxy%20s26%20ultra]',
-        },
-        {
-          id: 'galaxy-a57',
-          brand: 'Samsung',
-          name: 'Galaxy A57 5G',
-          tagline: 'O intermediário mais equilibrado do Brasil',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 1.899 – R$ 2.199',
-          heightMm: 161.1,
-          widthMm: 77.4,
-          thicknessMm: 8.2,
-          weightGrams: 213,
-          cutout: 'punch',
-          rivalId: 'poco-x7-pro',
-          buyIf:
-            'Quer proteção contra água (IP67), ótima tela AMOLED, boas câmeras e 6 anos de atualizações.',
-          avoidIf:
-            'Seu foco principal é rodar jogos pesados no máximo (o POCO X7 Pro entrega mais força bruta).',
-          specs: {
-            tela: '6.6" Super AMOLED 120Hz • Cores vivas',
-            bateria: '5.000 mAh • Excelente autonomia para o dia todo',
-            camera: '50MP com estabilização óptica (OIS) confiável',
-            desempenho: 'Exynos série 1500 • Fluido para uso diário',
-            preco: 'Faixa de R$ 1.899 a R$ 2.199',
-          },
-          amazonUrl: 'https://www.amazon.com.br/s?k=Galaxy+A57&tag=SEUID-20',
-          mlUrl:
-            'https://lista.mercadolivre.com.br/galaxy-a57#D[A:galaxy%20a57]',
-        },
-        {
-          id: 'poco-x7-pro',
-          brand: 'Xiaomi',
-          name: 'POCO X7 Pro',
-          tagline: 'Máximo desempenho e carregamento ultra-rápido',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 2.099 – R$ 2.399',
-          heightMm: 160.8,
-          widthMm: 75.2,
-          thicknessMm: 8.3,
-          weightGrams: 195,
-          cutout: 'punch',
-          rivalId: 'galaxy-a57',
-          buyIf:
-            'Quer desempenho de topo de linha pagando preço de intermediário e carregador de 90W na caixa.',
-          avoidIf:
-            'Prioriza câmeras frontais para selfies e gravação de vídeos em ambientes escuros.',
-          specs: {
-            tela: '6.67" CrystalRes AMOLED 1.5K (120Hz)',
-            bateria: '6.000 mAh • Carrega de 0 a 100% em ~42 min',
-            camera: '50MP Sony • Boa de dia, apenas ok à noite',
-            desempenho: 'Dimensity 8400-Ultra • Imbatível nessa faixa',
-            preco: 'Faixa de R$ 2.099 a R$ 2.399',
-          },
-          amazonUrl: 'https://www.amazon.com.br/s?k=POCO+X7+Pro&tag=SEUID-20',
-          mlUrl:
-            'https://lista.mercadolivre.com.br/poco-x7-pro#D[A:poco%20x7%20pro]',
-        },
-        {
-          id: 'motorola-edge-60-pro',
-          brand: 'Motorola',
-          name: 'Edge 60 Pro',
-          tagline: 'Design leve, tela curva e carregador turbo incluso',
-          updatedAt: 'Dezembro/2026',
-          priceRange: 'R$ 2.799 – R$ 3.199',
-          heightMm: 161.2,
-          widthMm: 72.4,
-          thicknessMm: 8.2,
-          weightGrams: 186,
-          cutout: 'punch',
-          rivalId: 'galaxy-a57',
-          buyIf:
-            'Prefere pegada fina e ergonômica (apenas 72.4mm de largura) com carregamento ultrarrápido.',
-          avoidIf:
-            'Não gosta de telas com bordas curvas ou busca política longa de atualizações de Android.',
-          specs: {
-            tela: '6.7" pOLED 144Hz • Muito brilhante e fluida',
-            bateria: '4.500 / 5.000 mAh • Carregador TurboPower incluso',
-            camera: '50MP + Teleobjetiva 3x • Versátil para retratos',
-            desempenho: 'Snapdragon 7 Gen 3 / 8s • Rápido e sem engasgos',
-            preco: 'Faixa de R$ 2.799 a R$ 3.199',
-          },
-          amazonUrl:
-            'https://www.amazon.com.br/s?k=Motorola+Edge+60+Pro&tag=SEUID-20',
-          mlUrl:
-            'https://lista.mercadolivre.com.br/motorola-edge-60-pro#D[A:motorola%20edge%2060%20pro]',
-        },
-      ];
+      let PHONES_DB = [];
 
       /**
        * ACESSÓRIOS DE ALTA CONVERSÃO (EDITE OS LINKS DE AFILIADO AQUI)
@@ -1557,29 +1353,31 @@
         <header class="article-header">
           <span class="hero-tag">${phone.brand} • Análise Direta</span>
           <h1>${phone.name}: Vale a pena comprar? Preço e Tamanho Real</h1>
+          ${
+            phone.imageUrl
+              ? `<div style="text-align:center;background:var(--bg-subtle);border-radius:16px;padding:20px;margin:16px 0"><img src="${phone.imageUrl}" alt="${phone.name}" style="max-width:100%;max-height:320px;object-fit:contain;display:block;margin:0 auto"></div>`
+              : ''
+          }
+
           <p class="article-meta">Atualizado em ${
             phone.updatedAt
           } • Faixa média: <strong>${phone.priceRange}</strong></p>
         </header>
 
-        <!-- SLOT ADSENSE TOPO DO ARTIGO -->
-        <div class="adsense-slot" aria-label="Espaço publicitário">
-          <span>Publicidade • Google AdSense (Topo da Análise)</span>
-          <small>Bloco responsivo de alta visibilidade</small>
-        </div>
+        
 
         <!-- VEREDITO EM 10 SEGUNDOS -->
         <section class="verdict-box">
-          <h2>⚡ Veredito em 10 Segundos</h2>
+          <h2><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap preview-icon"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg> Veredito</h2>
           <ul class="verdict-list">
             <li>
-              <span style="color:var(--success); font-weight:800;">✔</span>
+              <span style="color:var(--success); font-weight:800;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg></span>
               <span><strong>Compre o ${phone.name} se:</strong> ${
           phone.buyIf
         }</span>
             </li>
             <li>
-              <span style="color:var(--danger); font-weight:800;">✖</span>
+              <span style="color:var(--danger); font-weight:800;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
               <span><strong>Evite se:</strong> ${phone.avoidIf}</span>
             </li>
           </ul>
@@ -1602,7 +1400,9 @@
         <!-- COMPARADOR VISUAL 2D PRÉ-SELECIONADO -->
         <section class="comparator-box">
           <div class="comparator-header">
-            <h2>📏 Compare o Tamanho Real do ${phone.name}</h2>
+            <h2><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ruler preview-icon"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> Compare o Tamanho Real do ${
+              phone.name
+            }</h2>
             <p>Coloque lado a lado ou sobreponha com seu celular atual para sentir a diferença na mão.</p>
           </div>
           <div id="detailComparatorMount"></div>
@@ -1610,7 +1410,7 @@
 
         <!-- TABELA DIRETA SEM ENROLAÇÃO TÉCNICA -->
         <div class="section-title">
-          <span>📊 Ficha Limpa (O que importa no dia a dia)</span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list preview-icon"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Ficha Técnica</span>
         </div>
         <div class="specs-table-wrapper">
           <table class="specs-table">
@@ -1645,15 +1445,11 @@
           </table>
         </div>
 
-        <!-- SLOT ADSENSE MEIO DO ARTIGO -->
-        <div class="adsense-slot" aria-label="Espaço publicitário">
-          <span>Publicidade • Google AdSense (Meio do Artigo)</span>
-          <small>Bloco responsivo in-article</small>
-        </div>
+        
 
         <!-- VENDA CRUZADA (ACESSÓRIOS) -->
         <div class="section-title">
-          <span>⚠️ O que não vem na caixa (Acessórios recomendados)</span>
+          <span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-exclamation-point preview-icon"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> O que não vem na caixa (Acessórios recomendados)</span>
         </div>
         <section class="accessories-card">
           ${ACCESSORIES_DB.slice(0, 2)
